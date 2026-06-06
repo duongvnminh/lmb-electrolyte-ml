@@ -1,0 +1,121 @@
+# Leveraging Data-Driven and Fundamental Insights for Electrolyte Innovation in Lithium Metal Batteries
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
+
+> Minh Van Duong, Mitchell Kaiser, Xia Cao, Trung Thien Nguyen, Au Nguyen, Phung My Loan Le, Jun Liu  
+> *Advanced Materials*, 2026
+
+---
+
+## Repository Structure
+
+```
+lmb-electrolyte-ml/
+├── data/
+│   ├── cycle.xlsx           # CE dataset — cycle method (323 formulations)
+│   ├── aurbach.xlsx         # CE dataset — Aurbach method (317 formulations)
+│   ├── compounds.xlsx       # Chemical info for 126 molecules including solvents, additives, diluents and salts
+│   └── sources.xlsx         # References and column notation
+├── models/
+│   ├── rf_LCEi_cycle.pkl
+│   ├── rf_LCEs_cycle.pkl
+│   ├── rf_LCE_aurbach.pkl
+│   └── scalers/
+│       ├── scaler_LCEi_cycle.pkl
+│       ├── scaler_LCEs_cycle.pkl
+│       └── scaler_LCE_aurbach.pkl
+├── scripts/
+│   ├── hyperparameters.py
+│   ├── train_rf.py
+│   └── predict_ce.py
+├── requirements.txt
+└── LICENSE
+```
+
+---
+
+## Dataset
+
+| File | Description |
+|------|-------------|
+| `data/cycle.xlsx` | CE measured with the cycle method — CEᵢ (initial) and CEₛ (stabilized) |
+| `data/aurbach.xlsx` | CE measured with the modified Aurbach method — average CE |
+| `data/compounds.xlsx` | Chemical information for all 126 molecules (MW, boiling point, SMILES, etc.) |
+| `data/sources.xlsx` | References and column notation |
+
+### Features
+
+All features are computed per 100 g of electrolyte (total mass normalized).
+
+| Feature | Description |
+|---------|-------------|
+| `Li` | Moles of Li⁺ |
+| `aO` | Moles of O in anion salt |
+| `aF` | Moles of F in anion salt |
+| `sC` | Moles of C in liquid components |
+| `sO` | Moles of O in liquid components |
+| `sF` | Moles of F in liquid components |
+| `pi` | Moles of π bonds in liquid components |
+| `boiling` | Mole-weighted geometric mean boiling point of liquid components (°C) |
+
+CE values are log-transformed before training: `LCE = -log₁₀(1 − CE/100)`
+
+---
+
+## Installation
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## Training
+
+```bash
+cd scripts
+python train_rf.py
+```
+
+Trains three RF models and saves them to `models/`:
+
+| Model file | Target |
+|------------|--------|
+| `rf_LCEi_cycle.pkl` | Initial CE (cycle method) |
+| `rf_LCEs_cycle.pkl` | Stabilized CE (cycle method) |
+| `rf_LCE_aurbach.pkl` | Average CE (Aurbach method) |
+
+---
+
+## Prediction
+
+```python
+from scripts.predict_ce import predict
+
+results = predict({
+    "Li": 0.267, "aO": 0.133, "aF": 0.133,
+    "sC": 2.033, "sO": 0.723, "sF": 2.351,
+    "pi": 0.0,   "boiling": 89.6
+})
+# {"CE_cycle_stabilized (%)": 98.7, "CE_aurbach (%)": 99.0}
+```
+
+---
+
+## Citation
+
+```bibtex
+@article{duong2026electrolyte,
+  title   = {Leveraging Data-Driven and Fundamental Insights for Electrolyte Innovation in Lithium Metal Batteries},
+  author  = {Van Duong, Minh and Kaiser, Mitchell and Cao, Xia and Nguyen, Trung Thien and Nguyen, Au and Le, Phung My Loan and Liu, Jun},
+  journal = {Advanced Materials},
+  year    = {2026}
+}
+```
+
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE).
