@@ -6,6 +6,10 @@
 > Minh Van Duong, Mitchell Kaiser, Xia Cao, Trung Thien Nguyen, Au Nguyen, Phung My Loan Le, Jun Liu  
 > *Advanced Materials*, 2026
 
+![ML Workflow](docs/workflow.png)
+
+![Solvation Structure](docs/solvation_structure.png)
+
 ---
 
 ## Repository Structure
@@ -15,7 +19,7 @@ lmb-electrolyte-ml/
 ├── data/
 │   ├── cycle.xlsx           # CE dataset — cycle method (323 formulations)
 │   ├── aurbach.xlsx         # CE dataset — Aurbach method (317 formulations)
-│   ├── compounds.xlsx       # Chemical info for 126 molecules including solvents, additives, diluents and salts
+│   ├── compounds.xlsx       # Chemical info for 127 molecules
 │   └── sources.xlsx         # References and column notation
 ├── models/
 │   ├── rf_LCEi_cycle.pkl
@@ -29,6 +33,9 @@ lmb-electrolyte-ml/
 │   ├── hyperparameters.py
 │   ├── train_rf.py
 │   └── predict_ce.py
+├── docs/
+│   ├── workflow.png
+│   └── solvation_structure.png
 ├── requirements.txt
 └── LICENSE
 ```
@@ -41,7 +48,7 @@ lmb-electrolyte-ml/
 |------|-------------|
 | `data/cycle.xlsx` | CE measured with the cycle method — CEᵢ (initial) and CEₛ (stabilized) |
 | `data/aurbach.xlsx` | CE measured with the modified Aurbach method — average CE |
-| `data/compounds.xlsx` | Chemical information for all 126 molecules (MW, boiling point, SMILES, etc.) |
+| `data/compounds.xlsx` | Chemical information for all 127 molecules (MW, boiling point, SMILES, etc.) |
 | `data/sources.xlsx` | References and column notation |
 
 ### Features
