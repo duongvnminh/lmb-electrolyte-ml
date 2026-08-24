@@ -3,11 +3,10 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
 
-> Minh Van Duong, Mitchell Kaiser, Xia Cao, Trung Thien Nguyen, Au Nguyen, Phung My Loan Le, Jun Liu  
-> *Advanced Materials*, 2026, https://doi.org/10.1002/adma.74635
+> Minh Van Duong, Mitchell Kaiser, Xia Cao, Trung Thien Nguyen, Au Nguyen, Phung My Loan Le, Jun Liu
+> *Advanced Materials*, 2026, 0, e74635, https://doi.org/10.1002/adma.74635
 
 ![ML Workflow](docs/workflow.png)
-
 ![Solvation Structure](docs/solvation_structure.png)
 
 ---
@@ -117,7 +116,11 @@ results = predict({
   title   = {Leveraging Data-Driven and Fundamental Insights for Electrolyte Innovation in Lithium Metal Batteries},
   author  = {Van Duong, Minh and Kaiser, Mitchell and Cao, Xia and Nguyen, Trung Thien and Nguyen, Au and Le, Phung My Loan and Liu, Jun},
   journal = {Advanced Materials},
-  year    = {2026}
+  volume  = {0},
+  pages   = {e74635},
+  year    = {2026},
+  doi     = {10.1002/adma.74635},
+  url     = {https://doi.org/10.1002/adma.74635}
 }
 ```
 
