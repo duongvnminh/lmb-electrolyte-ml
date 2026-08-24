@@ -4,7 +4,7 @@
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
 
 > Minh Van Duong, Mitchell Kaiser, Xia Cao, Trung Thien Nguyen, Au Nguyen, Phung My Loan Le, Jun Liu  
-> *Advanced Materials*, 2026
+> *Advanced Materials*, 2026, https://doi.org/10.1002/adma.74635
 
 ![ML Workflow](docs/workflow.png)
 
