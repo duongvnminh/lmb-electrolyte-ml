@@ -18,7 +18,7 @@ lmb-electrolyte-ml/
 ├── data/
 │   ├── cycle.xlsx           # CE dataset — cycle method (323 formulations)
 │   ├── aurbach.xlsx         # CE dataset — Aurbach method (317 formulations)
-│   ├── compounds.xlsx       # Chemical info for 127 molecules
+│   ├── compounds.xlsx       # Chemical info for 126 molecules
 │   └── sources.xlsx         # References and column notation
 ├── models/
 │   ├── rf_LCEi_cycle.pkl
