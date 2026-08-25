@@ -47,7 +47,7 @@ lmb-electrolyte-ml/
 |------|-------------|
 | `data/cycle.xlsx` | CE measured with the cycle method — CEᵢ (initial) and CEₛ (stabilized) |
 | `data/aurbach.xlsx` | CE measured with the modified Aurbach method — average CE |
-| `data/compounds.xlsx` | Chemical information for all 127 molecules (MW, boiling point, SMILES, etc.) |
+| `data/compounds.xlsx` | Chemical information for all 126 molecules (MW, boiling point, SMILES, etc.) |
 | `data/sources.xlsx` | References and column notation |
 
 ### Features
