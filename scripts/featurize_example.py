@@ -1,6 +1,6 @@
 """
 Compute the 8 model features (Li, aO, aF, sC, sO, sF, pi, boiling) for an
-electrolyte formulation, following docs/feature_calculation.md.
+electrolyte formulation, following the Feature Calculation section of README.md.
 
 All features are in mol per 100 g of complete electrolyte; boiling is in °C.
 Atom counts, MW, density and boiling points come from data/compounds.xlsx.
@@ -19,7 +19,7 @@ FEATURE_COLS = ["Li", "aO", "aF", "sC", "sO", "sF", "pi", "boiling"]
 
 # Pi bonds per triple bond. Each C=O, S=O, P=O and C=C counts as 1 and an
 # aromatic ring as 3 (Kekulé). Note that the released datasets count nitrile
-# C≡N as 0 (see docs/KNOWN_ISSUES.md); set this to 0 to match them.
+# C≡N as 0 (see Known Issues in README.md); set this to 0 to match them.
 TRIPLE_BOND_PI = 2
 
 
