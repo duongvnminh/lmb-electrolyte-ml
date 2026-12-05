@@ -17,8 +17,10 @@ CYCLE_PATH   = ROOT / "data" / "cycle.xlsx"
 AURBACH_PATH = ROOT / "data" / "aurbach.xlsx"
 MODELS_DIR   = ROOT / "models"
 SCALERS_DIR  = MODELS_DIR / "scalers"
+SPLITS_DIR   = MODELS_DIR / "splits"
 MODELS_DIR.mkdir(exist_ok=True)
 SCALERS_DIR.mkdir(exist_ok=True)
+SPLITS_DIR.mkdir(exist_ok=True)
 
 
 def lce_transform(ce: pd.Series) -> pd.Series:
@@ -26,13 +28,21 @@ def lce_transform(ce: pd.Series) -> pd.Series:
     return -np.log10(1.0 - ce.clip(upper=99.9999) / 100.0)
 
 
-def load(path: Path, target_raw: str):
+def load(path: Path, target_raw: str, tag: str):
     df = pd.read_excel(path)
     df = df.dropna(subset=FEATURE_COLS + [target_raw])
     X = df[FEATURE_COLS].values.astype(float)
     y = lce_transform(df[target_raw]).values
-    return train_test_split(X, y, train_size=TRAIN_TEST_SPLIT,
-                            random_state=RANDOM_STATE_SPLIT)
+    X_tr, X_te, y_tr, y_te, lab_tr, lab_te = train_test_split(
+        X, y, df["label"].values, train_size=TRAIN_TEST_SPLIT,
+        random_state=RANDOM_STATE_SPLIT)
+
+    # Save which dataset rows (by 'label') went to training and test
+    pd.DataFrame({
+        "label": np.concatenate([lab_tr, lab_te]),
+        "split": ["train"] * len(lab_tr) + ["test"] * len(lab_te),
+    }).to_csv(SPLITS_DIR / f"split_{tag}.csv", index=False)
+    return X_tr, X_te, y_tr, y_te
 
 
 def train(X_tr, y_tr, X_te, y_te, rf_params, tag):
@@ -56,19 +66,19 @@ def train(X_tr, y_tr, X_te, y_te, rf_params, tag):
 
 
 # Cycle method — initial CE
-X_tr, X_te, y_tr, y_te = load(CYCLE_PATH, "CEi (%)")
+X_tr, X_te, y_tr, y_te = load(CYCLE_PATH, "CEi (%)", "LCEi_cycle")
 rf, sc = train(X_tr, y_tr, X_te, y_te, RF_PARAMS_CYCLE, "LCEi_cycle")
 joblib.dump(rf, MODELS_DIR / "rf_LCEi_cycle.pkl")
 joblib.dump(sc, SCALERS_DIR / "scaler_LCEi_cycle.pkl")
 
 # Cycle method — stabilized CE
-X_tr, X_te, y_tr, y_te = load(CYCLE_PATH, "CEs (%)")
+X_tr, X_te, y_tr, y_te = load(CYCLE_PATH, "CEs (%)", "LCEs_cycle")
 rf, sc = train(X_tr, y_tr, X_te, y_te, RF_PARAMS_CYCLE, "LCEs_cycle")
 joblib.dump(rf, MODELS_DIR / "rf_LCEs_cycle.pkl")
 joblib.dump(sc, SCALERS_DIR / "scaler_LCEs_cycle.pkl")
 
 # Aurbach method — average CE
-X_tr, X_te, y_tr, y_te = load(AURBACH_PATH, "CE (%)")
+X_tr, X_te, y_tr, y_te = load(AURBACH_PATH, "CE (%)", "LCE_aurbach")
 rf, sc = train(X_tr, y_tr, X_te, y_te, RF_PARAMS_AURBACH, "LCE_aurbach")
 joblib.dump(rf, MODELS_DIR / "rf_LCE_aurbach.pkl")
 joblib.dump(sc, SCALERS_DIR / "scaler_LCE_aurbach.pkl")

@@ -24,15 +24,19 @@ lmb-electrolyte-ml/
 │   ├── rf_LCEi_cycle.pkl
 │   ├── rf_LCEs_cycle.pkl
 │   ├── rf_LCE_aurbach.pkl
-│   └── scalers/
-│       ├── scaler_LCEi_cycle.pkl
-│       ├── scaler_LCEs_cycle.pkl
-│       └── scaler_LCE_aurbach.pkl
+│   ├── scalers/
+│   │   ├── scaler_LCEi_cycle.pkl
+│   │   ├── scaler_LCEs_cycle.pkl
+│   │   └── scaler_LCE_aurbach.pkl
+│   └── splits/              # Train/test row labels for each model
 ├── scripts/
 │   ├── hyperparameters.py
 │   ├── train_rf.py
-│   └── predict_ce.py
+│   ├── predict_ce.py
+│   └── featurize_example.py # Formulation -> 8 features
 ├── docs/
+│   ├── feature_calculation.md
+│   ├── KNOWN_ISSUES.md
 │   ├── workflow.png
 │   └── solvation_structure.png
 ├── requirements.txt
@@ -67,6 +71,11 @@ All features are computed per 100 g of electrolyte (total mass normalized).
 
 CE values are log-transformed before training: `LCE = -log₁₀(1 − CE/100)`
 
+The full calculation (concentration conversion, normalization, feature formulas and
+worked examples for M47 and S45) is in [docs/feature_calculation.md](docs/feature_calculation.md),
+and `scripts/featurize_example.py` implements it. Known inconsistencies in the data
+files are listed in [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
+
 ---
 
 ## Installation
@@ -74,6 +83,8 @@ CE values are log-transformed before training: `LCE = -log₁₀(1 − CE/100)`
 ```bash
 pip install -r requirements.txt
 ```
+
+The saved models were trained with scikit-learn 1.8.0 (pinned in `requirements.txt`).
 
 ---
 
@@ -87,6 +98,7 @@ python train_rf.py
 Trains three RF models and saves them to `models/`. The data are split randomly 80/20
 (`random_state = 7`). R² and MAE are printed on the LCE scale for all samples
 (training + test combined, as reported in the paper) and for the test split only.
+The train/test row labels are saved to `models/splits/`.
 
 | Model file | Target |
 |------------|--------|
