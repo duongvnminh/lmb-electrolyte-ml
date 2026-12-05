@@ -84,7 +84,9 @@ cd scripts
 python train_rf.py
 ```
 
-Trains three RF models and saves them to `models/`:
+Trains three RF models and saves them to `models/`. The data are split randomly 80/20
+(`random_state = 7`). R² and MAE are printed on the LCE scale for all samples
+(training + test combined, as reported in the paper) and for the test split only.
 
 | Model file | Target |
 |------------|--------|
@@ -96,15 +98,18 @@ Trains three RF models and saves them to `models/`:
 
 ## Prediction
 
+Run from the repository root:
+
 ```python
 from scripts.predict_ce import predict
 
+# M47 = LiFSI-DME-TTE (1 : 1.2 : 3 mol)
 results = predict({
-    "Li": 0.267, "aO": 0.133, "aF": 0.133,
-    "sC": 2.033, "sO": 0.723, "sF": 2.351,
-    "pi": 0.0,   "boiling": 89.6
+    "Li": 0.100860, "aO": 0.403441, "aF": 0.201721,
+    "sC": 1.997035, "sO": 0.544646, "sF": 2.420648,
+    "pi": 0.0,      "boiling": 90.7796
 })
-# {"CE_cycle_stabilized (%)": 98.7, "CE_aurbach (%)": 99.0}
+# {"CE_cycle_stabilized (%)": 99.145, "CE_aurbach (%)": 99.487}
 ```
 
 ---

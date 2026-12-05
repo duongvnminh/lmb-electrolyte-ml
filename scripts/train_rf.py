@@ -12,9 +12,10 @@ from hyperparameters import (
     TRAIN_TEST_SPLIT, RANDOM_STATE_SPLIT,
 )
 
-CYCLE_PATH   = Path("../data/cycle.xlsx")
-AURBACH_PATH = Path("../data/aurbach.xlsx")
-MODELS_DIR   = Path("../models")
+ROOT         = Path(__file__).resolve().parent.parent
+CYCLE_PATH   = ROOT / "data" / "cycle.xlsx"
+AURBACH_PATH = ROOT / "data" / "aurbach.xlsx"
+MODELS_DIR   = ROOT / "models"
 SCALERS_DIR  = MODELS_DIR / "scalers"
 MODELS_DIR.mkdir(exist_ok=True)
 SCALERS_DIR.mkdir(exist_ok=True)
@@ -42,8 +43,15 @@ def train(X_tr, y_tr, X_te, y_te, rf_params, tag):
     rf = RandomForestRegressor(**rf_params)
     rf.fit(X_tr_s, y_tr)
 
-    print(f"[{tag}]  R²={r2_score(y_te, rf.predict(X_te_s)):.3f}  "
-          f"MAE={mean_absolute_error(y_te, rf.predict(X_te_s)):.4f}")
+    # Metrics reported in the paper: all samples (training + test combined)
+    X_all_s = np.vstack([X_tr_s, X_te_s])
+    y_all   = np.concatenate([y_tr, y_te])
+    y_all_p = rf.predict(X_all_s)
+    y_te_p  = rf.predict(X_te_s)
+    print(f"[{tag}]  all samples (reported): R²={r2_score(y_all, y_all_p):.3f}  "
+          f"MAE={mean_absolute_error(y_all, y_all_p):.4f}")
+    print(f"[{tag}]  test split only:        R²={r2_score(y_te, y_te_p):.3f}  "
+          f"MAE={mean_absolute_error(y_te, y_te_p):.4f}")
     return rf, scaler
 
 
